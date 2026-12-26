@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Resume Builder</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f4f6; color: #111827; margin: 0; padding: 24px; }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    p.subtitle { margin: 0 0 22px; color: #4b5563; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin: 14px 0 5px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: #2563eb; }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px;
+      background: #111827;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1f2937; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Resume Builder</h1>
+    <p class="subtitle">Fill in your details and generate a clean, downloadable PDF via the Python (Flask) backend.</p>
+
+    <form action="http://127.0.0.1:5000/generate" method="POST">
+      <div class="grid">
+        <div>
+          <label for="full_name">Full Name *</label>
+          <input id="full_name" name="full_name" type="text" required placeholder="e.g. Alex Roy" />
+        </div>
+        <div>
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required placeholder="alex@example.com" />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="text" placeholder="+91 98765 43210" />
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" placeholder="Kolkata, India" />
+        </div>
+        <div>
+          <label for="linkedin">LinkedIn URL</label>
+          <input id="linkedin" name="linkedin" type="text" placeholder="linkedin.com/in/username" />
+        </div>
+        <div>
+          <label for="github">GitHub URL</label>
+          <input id="github" name="github" type="text" placeholder="github.com/username" />
+        </div>
+      </div>
+
+      <label for="summary">Professional Summary</label>
+      <textarea id="summary" name="summary" placeholder="Brief 2-line summary about your degree, skills, and goals..."></textarea>
+
+      <label for="education">Education</label>
+      <textarea id="education" name="education" placeholder="B.Tech in Electronics & Communication Engineering, XYZ College (2025–2029)"></textarea>
+
+      <label for="skills">Technical Skills</label>
+      <textarea id="skills" name="skills" placeholder="Languages: C, C++, Python | Web: Flask, React | Tools: Git, GitHub"></textarea>
+
+      <label for="projects">Projects (one per line for bullet points)</label>
+      <textarea id="projects" name="projects" placeholder="SigMatch Lab: Built a signature verification app using SSIM and image preprocessing.&#10;Resume Builder: Created a Flask + ReportLab PDF generator web app."></textarea>
+
+      <label for="experience">Experience & Achievements (one per line for bullet points)</label>
+      <textarea id="experience" name="experience" placeholder="Hackathon Finalist — Built a prototype web tool in 48 hours."></textarea>
+
+      <button type="submit">Generate & Download PDF</button>
+    </form>
+  </div>
+</body>
+</html>
